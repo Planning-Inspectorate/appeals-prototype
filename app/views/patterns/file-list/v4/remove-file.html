@@ -9,7 +9,6 @@
     },
     html: 'This is a new service – your <a class="govuk-link" href="#">feedback</a> will help us to improve it.'
   }) }}
-
   {{ govukBackLink({
     html: 'Back',
     href: 'javascript:history.back()'
@@ -21,15 +20,15 @@
     {{ title }}
   </h1>
 
-  <p class="govuk-body">
-    {{ fileName }}
-  </p>
+
+  
 {% endblock %}
 
 {% block buttons %}
 {{ govukButton({
   text: "Remove file",
-  href: "./manage-folder
-"
+  href: "./manage-folder-file-removed"
 }) }}
 {% endblock %}
+
+

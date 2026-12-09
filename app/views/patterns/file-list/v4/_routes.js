@@ -107,6 +107,18 @@ function removeFileFromFieldData(data, fieldName, fileName) {
   return files
 }
 
+router.get('/manage-folder', function (req, res, next) {
+  const fieldName = req.query.field || 'costs-upload.html'
+
+  removeFileFromFieldData(
+    req.session.data,
+    fieldName,
+    'supporting-costs-statement.docx'
+  )
+
+  next()
+})
+
 //
 // GLOBAL SETUP FOR EVERY PAGE
 //
