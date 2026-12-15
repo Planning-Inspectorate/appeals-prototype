@@ -24,7 +24,7 @@ router.use((req, res, next) => {
 const flash = require('connect-flash')
 router.use(flash())
 
-router.all('*', (req, res, next) => {
+router.all('/{*splat}', function (req, res, next) {
   res.locals.flash = req.flash('success')[0]
   next()
 })
