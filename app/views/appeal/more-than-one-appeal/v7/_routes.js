@@ -10,6 +10,19 @@ router.get('/{*splat}', function(req, res, next){
 
   next()
 })
+  
+
+router.post('/sign-out', function (req, res) {
+  if (req.session.data['sign-out'] == 'Return to a saved appeal') {
+    res.redirect('/appeal/save-and-return/v6/return-email');
+  } else {
+    res.redirect('/appeal/save-and-return/v6/before-you-start');
+  }
+})
+
+
+
+
 
 // Add your routes above the module.exports line
 module.exports = router
