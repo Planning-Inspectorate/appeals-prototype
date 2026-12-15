@@ -1,7 +1,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 // debug
-router.get('*', function(req, res, next){
+router.get('/{*splat}', function(req, res, next){
 
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'
@@ -16,7 +16,7 @@ router.get('*', function(req, res, next){
 })
 // debug
 
-router.get('*', function(req, res, next){
+router.get('/{*splat}', function(req, res, next){
 
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'

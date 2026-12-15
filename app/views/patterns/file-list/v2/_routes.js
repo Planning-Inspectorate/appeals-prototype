@@ -31,7 +31,7 @@ function redirectToTaskList(req, res) {
   res.redirect(req.session.data['lastTaskList'] || BASE + '/task-list-1.html')
 }
 
-router.get('*', function(req, res, next){
+router.get('/{*splat}', function(req, res, next){
 
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'

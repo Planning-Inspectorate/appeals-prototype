@@ -14,7 +14,7 @@ router.get('/debug-session', function(req, res) {
 })
 // checking if session data is being stored correctly
 
-router.get('*', function(req, res, next){
+router.get('/{*splat}', function(req, res, next){
 
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'
@@ -32,7 +32,7 @@ router.post('/access/enter-code', function (req, res) {
 
 // setting complete tags before CYA
 
-router.post('*', function(req, res, next){
+router.post('/{*splat}', function(req, res, next){
   const page = req.path.split('/').filter(Boolean).pop()
   if (page) {
     req.session.data[`${page}-complete`] = 'true'

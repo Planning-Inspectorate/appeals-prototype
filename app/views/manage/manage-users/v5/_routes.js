@@ -31,7 +31,7 @@ const normalizeUsers = (req) => {
   })
 }
 
-router.get('*', function (req, res, next) {
+router.get('/{*splat}', function (req, res, next) {
   res.locals['serviceName'] = 'Manage your planning inspectorate appeals'
   next()
 })

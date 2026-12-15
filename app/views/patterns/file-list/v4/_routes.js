@@ -110,7 +110,7 @@ function removeFileFromFieldData(data, fieldName, fileName) {
 //
 // GLOBAL SETUP FOR EVERY PAGE
 //
-router.get('*', function (req, res, next) {
+router.get('/{*splat}', function (req, res, next) {
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'
 
@@ -138,7 +138,7 @@ router.get('*', function (req, res, next) {
   next()
 })
 
-router.post('*', function(req, res, next){
+router.post('/{*splat}', function(req, res, next){
   if (req.session.data['cya']) {
     delete req.session.data['cya']
     res.redirect('../task-list')

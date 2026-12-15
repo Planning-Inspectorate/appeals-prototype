@@ -36,7 +36,7 @@ const normalizeUsers = (req) => {
   })
 }
 
-router.use('*', function (req, res, next) {
+router.use('/{*splat}', function (req, res, next) {
   res.locals['serviceName'] = 'Manage appeals'
   next()
 })

@@ -4,7 +4,7 @@ const router = govukPrototypeKit.requests.setupRouter()
 // Clear questionnaire-ldc-specific data when clear=true query parameter is present 
 // (this means that pressing the start button from index clears your session data for the folder)
 
-router.use('*', (req, res, next) => {
+router.use('/{*splat}', (req, res, next) => {
   if (req.query.clear === 'true') {
     req.session.data = {}
   }
@@ -12,7 +12,7 @@ router.use('*', (req, res, next) => {
 })
 
 //set service name for folder
-router.use('*', (req, res, next) => {
+router.use('/{*splat}', (req, res, next) => {
   res.locals['serviceName'] = 'Manage appeals'
 
   next()

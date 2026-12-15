@@ -1,7 +1,7 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-router.get('*', function (req, res, next) {
+router.get('/{*splat}', function (req, res, next) {
   if (req.query.cya) {
     req.session.data.cya = 'true'
   }

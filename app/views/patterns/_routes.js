@@ -1,7 +1,7 @@
 const express = require('express')
 const router = new express.Router()
 
-router.get('*', function(req, res, next){
+router.get('/{*splat}', function(req, res, next){
   // Change the service name for this feature
   res.locals['serviceName'] = 'Planning Inspectorate design patterns'
   next()

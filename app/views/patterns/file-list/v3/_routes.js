@@ -30,7 +30,7 @@ function returnToManageFolder(req, res) {
 //
 // GLOBAL SETUP FOR EVERY PAGE
 //
-router.get('*', function (req, res, next) {
+router.get('/{*splat}', function (req, res, next) {
 
   // Change the service name for this feature
   res.locals['serviceName'] = 'Manage your appeals'
