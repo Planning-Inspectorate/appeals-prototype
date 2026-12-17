@@ -14,9 +14,9 @@ router.get('/{*splat}', function(req, res, next){
 
 router.post('/sign-out', function (req, res) {
   if (req.session.data['sign-out'] == 'Return to a saved appeal') {
-    res.redirect('/appeal/save-and-return/v6/return-email');
+    res.redirect('/appeal/save-and-return/v8/return-email');
   } else {
-    res.redirect('/appeal/save-and-return/v6/before-you-start');
+    res.redirect('/appeal/save-and-return/v8/before-you-start');
   }
 })
 

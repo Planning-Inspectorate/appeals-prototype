@@ -19,6 +19,14 @@ router.post('/return-check', function (req, res) {
   }
 })
 
+router.post('/sign-out', function (req, res) {
+  if (req.session.data['sign-out'] == 'Return to a saved appeal') {
+    res.redirect('return-email');
+  } else {
+    res.redirect('before-you-start');
+  }
+})
+
 router.post('/before-you-start', function (req, res) {
   res.redirect('before-you-start--cya');
 })
