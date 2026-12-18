@@ -1,28 +1,29 @@
 const govukPrototypeKit = require('govuk-prototype-kit')
 const router = govukPrototypeKit.requests.setupRouter()
 
-router.get('/{*splat}', function(req, res, next){
-  // Change the service name for this feature
-  res.locals['serviceName'] = 'Appeal a planning decision'
+// Register after the existing session middleware and before the routes.
+app.use(flash())
 
-  // Change the service name URL so it goes to the beginning
-  res.locals['serviceUrl'] = '/'+req.originalUrl.split('/')[1]+'/'+req.originalUrl.split('/')[2]+'/'
-
+app.use((req, res, next) => {
+  res.locals.flash = req.flash('success')
   next()
 })
-  
 
-router.post('/sign-out', function (req, res) {
-  if (req.session.data['sign-out'] == 'Return to a saved appeal') {
-    res.redirect('/appeal/save-and-return/v8/return-email');
-  } else {
-    res.redirect('/appeal/save-and-return/v8/before-you-start');
-  }
+router.get('/{*splat}', (req, res, next) => {
+  res.locals.serviceName = 'Appeal a planning decision'
+  res.locals.serviceUrl =
+    '/' + req.originalUrl.split('/')[1] + '/' + req.originalUrl.split('/')[2] + '/'
+  next()
 })
 
+router.get('/appeal/more-than-one-appeal/v7/sign-out', (req, res) => {
+  const destination =
+    req.session.data['sign-out'] === 'Return to a saved appeal'
+      ? '/appeal/save-and-return/v8/return-email'
+      : '/appeal/save-and-return/v8/before-you-start'
 
+  req.flash('success', 'You have signed out')
+  res.redirect(destination)
+})
 
-
-
-// Add your routes above the module.exports line
 module.exports = router

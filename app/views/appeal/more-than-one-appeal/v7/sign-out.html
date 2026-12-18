@@ -3,15 +3,12 @@
 {% set title = 'Do you want to start a new appeal or return to a saved appeal?' %}
 
 {% block questions %}
- {% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 
-{% call govukNotificationBanner({
-  type: "success"
-}) %}
-  <h3 class="govuk-notification-banner__heading">
-    You have signed out.
-  </h3>
-{% endcall %}
+
+    {{ govukNotificationBanner({
+      type: "success",
+      text: "You have signed out."
+    }) }}
 
 
   {{ govukRadios({

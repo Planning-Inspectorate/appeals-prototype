@@ -1,0 +1,66 @@
+{% extends '_layouts/layout-appellant-main.html' %}
+
+{% set title = 'What was the status of the planning obligation when you submitted your original application?' %}
+
+{% block questions %}
+
+<h1 class="govuk-heading-l">
+  {{ title }}
+</h1>
+
+{{ govukRadios({
+  idPrefix: 'planning-obligation-status',
+  name: 'planning-obligation-status',
+  fieldset: {
+    legend: {
+      html: 'Planning obligation status',
+      classes: 'govuk-fieldset__legend--m',
+      isPageHeading: true
+    }
+  },
+  items: [
+    {
+      html: 'Completed',
+      value: 'completed',
+      hint: {
+        text: 'The local planning authority agreed the terms'
+      }
+    },
+    {
+      text: 'In draft',
+      value: 'in-draft',
+      hint: {
+        text: 'I drafted a planning obligation with the local planning authority'
+      },
+      conditional: {
+        html: govukTextarea({
+          id: 'planning-obligation-draft-reason',
+          name: 'planning-obligation-draft-reason',
+          label: {
+            text: 'Enter a reason why some or all of the terms had not been agreed'
+          },
+          rows: 6
+        })
+      }
+    },
+    {
+      html: 'Not yet agreed',
+      value: 'not-yet-agreed',
+      hint: {
+        text: 'The local planning authority did not agree to the planning obligation'
+      },
+      conditional: {
+        html: govukTextarea({
+          id: 'planning-obligation-not-agreed-reason',
+          name: 'planning-obligation-not-agreed-reason',
+          label: {
+            text: 'Enter a reason why some or all of the terms had not been agreed'
+          },
+          rows: 6
+        })
+      }
+    }
+  ]
+}) }}
+
+{% endblock %}
