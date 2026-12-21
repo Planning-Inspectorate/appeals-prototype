@@ -1,5 +1,5 @@
 diff --git a/node_modules/home-office-kit/routes/all.js b/node_modules/home-office-kit/routes/all.js
-index 78c718d..2d1eead 100644
+index 78c718d..868bf01 100644
 --- a/node_modules/home-office-kit/routes/all.js
 +++ b/node_modules/home-office-kit/routes/all.js
 @@ -11,7 +11,7 @@ const config = require('../lib/config')
@@ -16,7 +16,7 @@ index 78c718d..2d1eead 100644
  
  // Finds the current page URL and stores so can be used as the default next page route
 -router.all('*', function (req, res, next){
-+router.all('/{*splat}', function (req, res, next){
++router.all('/{*splat}', function (req, res, next) {
    if (!res.locals.homeOfficeKit) {
      res.locals.homeOfficeKit = {}
    }
@@ -25,7 +25,7 @@ index 78c718d..2d1eead 100644
  // Stores the date to be used on HTML pages.
  // This code is run for all requests.
 -router.get('*', function (req, res, next) {
-+router.get('/{*splat}', function (req, res, next) {
++router.all('/{*splat}', function (req, res, next) {
  
    // Examples of date
    //
@@ -34,7 +34,7 @@ index 78c718d..2d1eead 100644
  
  // Radio button redirect
 -router.get('*', function(req, res, next) {
-+router.get('/{*splat}', function(req, res, next) {
++router.all('/{*splat}', function (req, res, next) {
    // This function redirects if any part of the data contains '~home-office-kit-redirect-to~'
  
    // This is usually used for radio buttons, by setting the value to "yes~home-office-kit-redirect-to~/page/to/redirect/to"
