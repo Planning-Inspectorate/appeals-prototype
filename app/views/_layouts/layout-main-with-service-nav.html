@@ -12,20 +12,20 @@
 	
 	{# Service navigation #}
 	{{ govukServiceNavigation({
-		serviceName: serviceName,
-		serviceUrl: "/",
-		navigation: [
-			{
-				href: "your-appeals",
-				text: "Your appeals",
-				active: true
-			},
-			{
-				href: "sign-out",
-				text: "Sign out"
-			}
-		]
-	}) }}
+  serviceName: serviceName,
+  serviceUrl: "/",
+  navigation: [
+    {
+      href: "/appeal/more-than-one-appeal/v7/your-appeals.html",
+      text: "Your appeals",
+      active: true
+    },
+    {
+      href: "/appeal/save-and-return/v8/sign-out.html",
+      text: "Sign out"
+    }
+  ]
+}) }}
 
 {% endblock %}
 
