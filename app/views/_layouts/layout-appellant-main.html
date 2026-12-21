@@ -6,6 +6,35 @@
 	{{ (title+' –') | safe if title }} {{ serviceName }} – GOV.UK
 {% endblock %}
 
+{% block header %}
+{{ govukHeader({
+  homepageUrl: "https://www.gov.uk"
+}) }}
+
+  {# Add the service navigation #}
+	
+	{# Import the service navigation #}
+	{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+	
+	{# Service navigation #}
+	{{ govukServiceNavigation({
+  serviceName: serviceName,
+  serviceUrl: "/",
+  navigation: [
+    {
+      href: "/appeal/more-than-one-appeal/v7/your-appeals.html",
+      text: "Your appeals",
+      active: true
+    },
+    {
+      href: "/appeal/save-and-return/v8/sign-out.html",
+      text: "Sign out"
+    }
+  ]
+}) }}
+
+{% endblock %}
+
 {# Add the phase banner and back link to each page #}
 {% block beforeContent %}
 
